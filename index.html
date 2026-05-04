@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Weed Actually Does to Your Brain | Ages 16–25</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --black:#0a0a0a;
+  --offwhite:#f5f2eb;
+  --cream:#faf8f3;
+  --red:#c0392b;
+  --red-dark:#8b1a13;
+  --red-light:#fdecea;
+  --amber:#d97706;
+  --amber-light:#fffbeb;
+  --green:#166534;
+  --green-light:#f0fdf4;
+  --slate:#334155;
+  --muted:#64748b;
+  --border:#e2ddd4;
+  --white:#ffffff;
+}
+
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',sans-serif;background:var(--cream);color:var(--black);line-height:1.65;font-weight:400}
+
+/* ─── HERO ─── */
+.hero{
+  background:var(--black);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:60px 24px 80px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-noise{
+  position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.hero-accent{
+  position:absolute;
+  top:-120px;right:-80px;
+  width:500px;height:500px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(192,57,43,0.2) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-inner{max-width:860px;margin:0 auto;position:relative;z-index:1}
+.age-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(192,57,43,0.2);
+  border:1px solid rgba(192,57,43,0.4);
+  color:#f87171;
+  font-size:11px;font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;
+  padding:6px 14px;border-radius:4px;
+  margin-bottom:28px;
+}
+.age-badge::before{content:'⚠';font-size:13px}
+.hero h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3.5rem,10vw,7rem);
+  line-height:0.92;
+  color:var(--offwhite);
+  letter-spacing:0.01em;
+  margin-bottom:28px;
+}
+.hero h1 .red{color:#ef4444}
+.hero h1 .line2{display:block;font-size:clamp(2rem,6vw,4.2rem);color:#9ca3af;letter-spacing:0.02em}
+.hero-sub{
+  font-size:1.05rem;font-weight:300;
+  color:#9ca3af;
+  max-width:520px;
+  margin-bottom:40px;
+  line-height:1.7;
+}
+.hero-sub strong{color:var(--offwhite);font-weight:600}
+.hero-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px;
+  overflow:hidden;
+  max-width:580px;
+}
+.hstat{
+  background:#111;
+  padding:20px 18px;
+  text-align:center;
+}
+.hstat-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.4rem;color:#ef4444;
+  display:block;line-height:1;
+  margin-bottom:4px;
+}
+.hstat-label{font-size:0.72rem;color:#6b7280;font-weight:500;letter-spacing:0.04em;text-transform:uppercase;line-height:1.3}
+
+/* ─── LAYOUT ─── */
+.page{max-width:860px;margin:0 auto;padding:0 24px}
+
+/* ─── SECTION HEADERS ─── */
+.s-tag{
+  font-size:10px;font-weight:700;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--red);margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;
+}
+.s-tag::after{content:'';flex:1;height:1px;background:var(--border)}
+section h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2rem,5vw,3rem);
+  letter-spacing:0.02em;
+  color:var(--black);
+  line-height:1.05;
+  margin-bottom:18px;
+}
+section p{color:var(--slate);font-size:0.97rem;margin-bottom:14px;font-weight:400}
+section p:last-child{margin-bottom:0}
+section p strong{color:var(--black);font-weight:600}
+
+/* ─── DIVIDERS ─── */
+.divider{border:none;border-top:1px solid var(--border);margin:0}
+
+/* ─── WARNING STRIPE ─── */
+.warn-stripe{
+  background:var(--black);
+  color:var(--offwhite);
+  padding:20px 24px;
+  display:flex;gap:16px;align-items:center;
+}
+.warn-stripe .icon{font-size:1.6rem;flex-shrink:0}
+.warn-stripe p{font-size:0.88rem;margin:0;color:#d1d5db;line-height:1.5}
+.warn-stripe p strong{color:#f87171;font-weight:700}
+
+/* ─── BRAIN SECTION ─── */
+.brain-section{padding:64px 0}
+.brain-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin-top:28px;
+}
+.brain-card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:22px 20px;
+}
+.brain-card.full{grid-column:1/-1}
+.brain-card h4{
+  font-size:0.82rem;font-weight:700;
+  letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--red);margin-bottom:10px;
+}
+.brain-card p{font-size:0.88rem;color:var(--slate);margin:0;line-height:1.6}
+.brain-card p strong{color:var(--black)}
+.age-timeline{
+  display:flex;
+  align-items:center;
+  gap:0;
+  margin:20px 0 8px;
+  position:relative;
+}
+.age-node{
+  flex:1;text-align:center;position:relative;
+}
+.age-node::before{
+  content:'';
+  position:absolute;top:50%;left:0;right:0;
+  height:2px;background:var(--border);
+  transform:translateY(-50%);
+  z-index:0;
+}
+.age-dot{
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:0.85rem;
+  margin:0 auto 6px;position:relative;z-index:1;
+}
+.age-dot.danger{background:#ef4444;color:white}
+.age-dot.warn{background:#f59e0b;color:white}
+.age-dot.ok{background:#16a34a;color:white}
+.age-node span{font-size:0.7rem;color:var(--muted);display:block;line-height:1.3;font-weight:500}
+
+/* ─── CHEMISTRY ─── */
+.chem-section{background:var(--black);padding:64px 0;color:var(--offwhite)}
+.chem-section .s-tag{color:#f87171}
+.chem-section .s-tag::after{background:rgba(255,255,255,0.1)}
+.chem-section h2{color:var(--offwhite)}
+.chem-section p{color:#9ca3af}
+.chem-section p strong{color:var(--offwhite)}
+
+.reaction-box{
+  background:#111;
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:12px;
+  padding:28px 24px;
+  margin:24px 0;
+  text-align:center;
+}
+.reaction-eq{
+  font-family:'Manrope',monospace;
+  font-size:clamp(0.8rem,2vw,1rem);
+  color:var(--offwhite);
+  letter-spacing:0.03em;
+  line-height:1.8;
+}
+.reaction-eq .thca{color:#f87171}
+.reaction-eq .arrow{color:#4ade80;margin:0 10px;font-weight:700}
+.reaction-eq .thc{color:#34d399}
+.reaction-eq .co2{color:#fbbf24}
+.reaction-eq .heat{
+  font-size:0.72rem;color:#f59e0b;
+  vertical-align:super;font-weight:700;
+}
+.reaction-label{font-size:0.78rem;color:#6b7280;margin-top:10px;line-height:1.5}
+
+.chem-cards{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:24px;
+}
+.chem-card{
+  background:#111;
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:10px;
+  padding:18px 16px;
+}
+.chem-card h4{font-size:0.8rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#f87171;margin-bottom:10px}
+.chem-card ul{list-style:none;padding:0}
+.chem-card ul li{
+  font-size:0.85rem;color:#9ca3af;padding:6px 0;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  display:flex;gap:8px;line-height:1.4;
+}
+.chem-card ul li:last-child{border-bottom:none}
+.chem-card ul li::before{content:'→';color:#4ade80;flex-shrink:0;font-weight:700}
+
+.first-pass{
+  background:#111;
+  border:1px solid rgba(239,68,68,0.3);
+  border-radius:12px;
+  padding:24px 20px;
+  margin-top:20px;
+}
+.first-pass h4{font-size:0.82rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#f87171;margin-bottom:12px}
+.fp-steps{display:flex;flex-direction:column;gap:10px}
+.fp-step{
+  display:flex;gap:14px;align-items:flex-start;
+  font-size:0.88rem;color:#9ca3af;line-height:1.5;
+}
+.fp-num{
+  background:rgba(239,68,68,0.2);
+  color:#f87171;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1rem;
+  width:26px;height:26px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.fp-step strong{color:var(--offwhite)}
+
+/* ─── PRODUCTS SECTION ─── */
+.products-section{padding:64px 0}
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:28px;
+}
+.product-card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px 18px;
+  position:relative;
+}
+.product-card.highest-risk{
+  border-color:var(--red);
+  border-width:2px;
+}
+.risk-flag{
+  position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+  background:var(--red);color:white;
+  font-size:9px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;
+  padding:3px 12px;border-radius:3px;white-space:nowrap;
+}
+.product-emoji{font-size:1.5rem;margin-bottom:10px;display:block}
+.product-card h3{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.3rem;letter-spacing:0.03em;
+  color:var(--black);margin-bottom:12px;
+}
+.p-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:5px 0;border-bottom:1px solid #f1f5f9;
+  font-size:0.8rem;
+}
+.p-row:last-child{border-bottom:none}
+.p-row .lbl{color:var(--muted);font-weight:500}
+.p-val{font-weight:700;font-size:0.82rem}
+.p-val.red{color:var(--red)}
+.p-val.amber{color:var(--amber)}
+.p-val.green{color:var(--green)}
+
+/* ─── ALERT BOXES ─── */
+.alert{
+  border-radius:10px;
+  padding:16px 18px;
+  margin:14px 0;
+  display:flex;gap:13px;align-items:flex-start;
+  font-size:0.88rem;
+  line-height:1.55;
+}
+.alert-icon{flex-shrink:0;font-size:1.1rem;margin-top:1px}
+.alert-body strong{display:block;font-weight:700;margin-bottom:3px;font-size:0.9rem}
+.alert.red{background:var(--red-light);border-left:3px solid var(--red)}
+.alert.red .alert-body strong{color:var(--red-dark)}
+.alert.red .alert-body{color:#7f1d1d}
+.alert.amber{background:var(--amber-light);border-left:3px solid var(--amber)}
+.alert.amber .alert-body strong{color:#92400e}
+.alert.amber .alert-body{color:#78350f}
+.alert.green{background:var(--green-light);border-left:3px solid var(--green)}
+.alert.green .alert-body strong{color:var(--green)}
+.alert.green .alert-body{color:#14532d}
+
+/* ─── MYTHS ─── */
+.myths-section{background:#faf9f6;padding:64px 0}
+.myth-list{display:flex;flex-direction:column;gap:14px;margin-top:24px}
+.myth-item{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+}
+.myth-q{
+  background:#fef2f2;
+  border-bottom:1px solid #fecaca;
+  padding:14px 18px;
+  display:flex;gap:10px;align-items:flex-start;
+}
+.myth-q-label{
+  font-size:9px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--red);background:#fecaca;
+  padding:3px 8px;border-radius:3px;
+  flex-shrink:0;margin-top:2px;
+}
+.myth-q p{font-size:0.9rem;color:#7f1d1d;margin:0;font-weight:500}
+.myth-a{
+  padding:14px 18px;
+  font-size:0.88rem;color:var(--slate);line-height:1.6;
+}
+.myth-a strong{color:var(--green);font-weight:700}
+
+/* ─── HARM REDUCTION ─── */
+.hr-section{padding:64px 0}
+.hr-grid{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+
+/* ─── WARNING SIGNS ─── */
+.warning-section{
+  background:var(--red-dark);
+  padding:64px 0;
+  color:white;
+}
+.warning-section .s-tag{color:#fca5a5}
+.warning-section .s-tag::after{background:rgba(255,255,255,0.2)}
+.warning-section h2{color:white}
+.warning-section p{color:#fecaca}
+.warning-section p strong{color:white}
+.warning-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:24px;
+}
+.warning-card{
+  background:rgba(0,0,0,0.3);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:10px;
+  padding:18px 16px;
+}
+.warning-card h4{
+  font-size:0.82rem;font-weight:700;letter-spacing:0.06em;
+  text-transform:uppercase;color:#fca5a5;margin-bottom:8px;
+}
+.warning-card p{font-size:0.85rem;color:#fecaca;margin:0;line-height:1.5}
+.warning-card p strong{color:white}
+
+/* ─── RESOURCES ─── */
+.resources-section{padding:64px 0}
+.resource-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:24px;
+}
+.resource-card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px 16px;
+  text-decoration:none;color:inherit;
+  transition:border-color 0.2s,transform 0.15s;
+}
+.resource-card:hover{border-color:var(--black);transform:translateY(-2px)}
+.r-type{font-size:9px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.resource-card h4{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.02em;color:var(--black);margin-bottom:4px}
+.resource-card p{font-size:0.8rem;color:var(--muted);margin:0;line-height:1.4}
+
+/* ─── SURVEY CTA ─── */
+.survey-section{
+  background:var(--black);
+  padding:72px 24px;
+  text-align:center;
+}
+.survey-section h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2rem,6vw,3.5rem);
+  color:var(--offwhite);
+  letter-spacing:0.02em;
+  margin-bottom:12px;
+}
+.survey-section p{color:#9ca3af;font-size:0.95rem;max-width:420px;margin:0 auto 28px;font-weight:300}
+.survey-btn{
+  display:inline-block;
+  background:#ef4444;
+  color:white;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.1rem;
+  letter-spacing:0.08em;
+  padding:14px 32px;
+  border-radius:6px;
+  text-decoration:none;
+  transition:background 0.2s;
+}
+.survey-btn:hover{background:var(--red-dark)}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--black);
+  border-top:1px solid rgba(255,255,255,0.06);
+  padding:28px 24px;
+  text-align:center;
+  font-size:0.75rem;
+  color:#6b7280;
+  line-height:1.7;
+}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:580px){
+  .hero-stats{grid-template-columns:1fr}
+  .brain-grid{grid-template-columns:1fr}
+  .brain-card.full{grid-column:1}
+  .chem-cards{grid-template-columns:1fr}
+  .product-grid{grid-template-columns:1fr}
+  .warning-grid{grid-template-columns:1fr}
+  .resource-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ════ BEFORE SURVEY BANNER ════ -->
+<div style="background:#1e3a5f;padding:18px 24px;text-align:center;position:sticky;top:0;z-index:999;border-bottom:2px solid #2563eb">
+  <p style="color:#bfdbfe;font-size:0.82rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:8px">⬇ Step 1 — Do this first before reading</p>
+  <a href="https://forms.gle/mvZN8EUhUrbRY5bU6" target="_blank" style="display:inline-block;background:#2563eb;color:white;font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:0.08em;padding:11px 28px;border-radius:6px;text-decoration:none;margin-right:8px">Take the PRE-Survey →</a>
+  <span style="color:#93c5fd;font-size:0.8rem;font-weight:400">Takes 2 minutes · Anonymous · Complete before scrolling</span>
+</div>
+
+<!-- ════ HERO ════ -->
+<div class="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-inner">
+    <div class="age-badge">For ages 16–25 — read this first</div>
+    <h1>
+      What Weed<br>
+      <span class="red">Actually Does</span>
+      <span class="line2">To Your Developing Brain</span>
+    </h1>
+    <p class="hero-sub">
+      Your brain isn't fully developed until <strong>age 25</strong>. High-potency cannabis — edibles, vapes, concentrates — interacts with that process in ways most people don't know about. Here's the real chemistry.
+    </p>
+    <div class="hero-stats">
+      <div class="hstat">
+        <span class="hstat-num">25</span>
+        <span class="hstat-label">Age brain fully<br>develops</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-num">12×</span>
+        <span class="hstat-label">THC potency increase<br>since 1990s</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-num">17%</span>
+        <span class="hstat-label">Who start young<br>develop addiction</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ WARNING STRIPE ════ -->
+<div class="warn-stripe">
+  <div class="icon">🚨</div>
+  <p><strong>This is not an anti-drug page.</strong> It's a chemistry and public health guide. The goal is to give you accurate information about what high-potency cannabis actually does to a brain that is still developing — so you can make real decisions.</p>
+</div>
+
+<!-- ════ BRAIN DEVELOPMENT ════ -->
+<div style="background:var(--cream)">
+<div class="page">
+<section class="brain-section">
+  <div class="s-tag">Brain development</div>
+  <h2>Your Brain Is Still Under Construction</h2>
+  <p>Between ages 16 and 25, your brain is in a critical developmental window. The <strong>prefrontal cortex</strong> — which controls decision-making, impulse control, planning, and emotional regulation — is the last region to fully mature. It won't be complete until around age 25.</p>
+  <p>Cannabis works by binding to <strong>CB1 receptors</strong>, which are cannabinoid receptors highly concentrated in the brain. CB1 receptors are part of the endocannabinoid system, which plays a direct role in brain development, synapse formation, and neural pruning. THC hijacks this system.</p>
+
+  <div class="brain-grid">
+    <div class="brain-card full">
+      <h4>The developmental window — why timing matters</h4>
+      <div class="age-timeline">
+        <div class="age-node">
+          <div class="age-dot danger">16</div>
+          <span>High risk<br>Still developing fast</span>
+        </div>
+        <div class="age-node">
+          <div class="age-dot danger">18</div>
+          <span>Legal adult<br>Brain still not done</span>
+        </div>
+        <div class="age-node">
+          <div class="age-dot warn">21</div>
+          <span>Legal cannabis<br>Still developing</span>
+        </div>
+        <div class="age-node">
+          <div class="age-dot ok">25</div>
+          <span>Brain fully<br>developed</span>
+        </div>
+      </div>
+      <p style="font-size:0.78rem;color:var(--muted);margin-top:8px;line-height:1.5">Legal age is not the same as biological readiness. The law sets 21 as the minimum age for cannabis — but your brain is still developing for 4 more years after that.</p>
+    </div>
+    <div class="brain-card">
+      <h4>What CB1 activation does during development</h4>
+      <p>THC acts as a <strong>partial agonist at CB1 receptors</strong> — it activates them but incompletely, disrupting the normal endocannabinoid signaling that guides synaptic pruning and neural circuit formation during adolescence and early adulthood.</p>
+    </div>
+    <div class="brain-card">
+      <h4>Documented mental health risks for young users</h4>
+      <p>Research links regular high-potency cannabis use in ages 16–25 to increased risk of <strong>cannabis use disorder, anxiety disorders, depression, and in some cases psychosis</strong> — especially with concentrates and high-THC vapes. Risk rises with potency and frequency.</p>
+    </div>
+  </div>
+
+  <div class="alert red" style="margin-top:16px">
+    <div class="alert-icon">🧠</div>
+    <div class="alert-body">
+      <strong>The potency problem is new</strong>
+      Studies from the 1990s used cannabis averaging 4% THC. Today's commercial flower averages 15–25%. Vape cartridges and concentrates can reach 60–95% THC. The research on "cannabis and the developing brain" was done with products far weaker than what's available now — meaning today's risks may be significantly underestimated.
+    </div>
+  </div>
+</section>
+</div>
+</div>
+
+<hr class="divider">
+
+<!-- ════ CHEMISTRY ════ -->
+<div class="chem-section">
+<div class="page">
+<section style="padding:64px 0">
+  <div class="s-tag">The chemistry</div>
+  <h2>THCA → THC:<br>What Heat Actually Does</h2>
+  <p>Raw cannabis doesn't make you high. The plant contains <strong>THCA</strong> (tetrahydrocannabinolic acid, C₂₂H₃₀O₄), a non-psychoactive acid. When you apply heat — by smoking, vaping, or cooking — a chemical reaction called <strong>decarboxylation</strong> removes a carboxyl group (–COOH) as CO₂, converting THCA into psychoactive <strong>THC</strong> (Δ9-tetrahydrocannabinol, C₂₁H₃₀O₂).</p>
+
+  <div class="reaction-box">
+    <div class="reaction-eq">
+      <span class="thca">THCA (C₂₂H₃₀O₄)</span>
+      <span class="heat"> Δ (heat)</span>
+      <span class="arrow">→</span>
+      <span class="thc">THC (C₂₁H₃₀O₂)</span>
+      +
+      <span class="co2">CO₂</span>
+    </div>
+    <div class="reaction-label">
+      The carboxylic acid group (–COOH) is lost as CO₂ — a stable gas. One carbon and two oxygens leave the molecule.<br>
+      Temperature and time determine how complete this conversion is, which directly affects potency.
+    </div>
+  </div>
+
+  <p>Wang et al. (2016) experimentally tested decarboxylation at 80°C, 95°C, 110°C, 130°C, and 145°C for up to 60 minutes, showing that conversion follows first-order kinetics — the hotter and longer the heat exposure, the more THCA converts to THC. This is why vaping at higher temperatures produces stronger effects than lower-temp vaping.</p>
+
+  <div class="chem-cards">
+    <div class="chem-card">
+      <h4>THC functional groups — why it's so lipophilic</h4>
+      <ul>
+        <li><strong>Phenol (–OH):</strong> hydrogen bond donor/acceptor; adds some polarity but is outweighed by the nonpolar skeleton</li>
+        <li><strong>Cyclic ether:</strong> hydrogen bond acceptor; influences the 3D shape needed for CB1 receptor binding</li>
+        <li><strong>Alkene (C=C):</strong> reactive site under oxidation; relevant for thermal degradation in vapes</li>
+        <li><strong>Large hydrophobic alkyl chain:</strong> dominates intermolecular forces via London dispersion — drives lipophilicity and membrane crossing</li>
+      </ul>
+    </div>
+    <div class="chem-card">
+      <h4>THCA's extra group — the carboxylic acid</h4>
+      <ul>
+        <li><strong>–COOH carboxylic acid:</strong> the reactive center for decarboxylation — this is the group lost as CO₂ when heat is applied</li>
+        <li><strong>Why THCA is non-psychoactive:</strong> the extra –COOH changes the 3D shape of the molecule so it cannot bind the CB1 receptor effectively</li>
+        <li><strong>After decarboxylation:</strong> the –COOH is gone, the molecule fits the CB1 receptor, and psychoactive effects occur</li>
+        <li><strong>Why this matters for edibles:</strong> if cannabis isn't properly heated first (decarboxylated), edibles may be far less potent than expected — or wildly more potent if it is</li>
+      </ul>
+    </div>
+  </div>
+
+  <p style="margin-top:24px;color:#9ca3af">Because THC is dominated by nonpolar hydrocarbon surfaces, it has <strong style="color:var(--offwhite)">strong London dispersion forces</strong> and low effective polarity. This makes it highly fat-soluble — which is why cannabis extracts are delivered in oils and butters, why THC accumulates in fatty tissues, and most critically, why it <strong style="color:var(--offwhite)">crosses the blood-brain barrier easily</strong>.</p>
+
+  <!-- FIRST PASS -->
+  <div class="first-pass">
+    <h4>Why edibles hit differently: first-pass metabolism</h4>
+    <div class="fp-steps">
+      <div class="fp-step">
+        <div class="fp-num">1</div>
+        <div>You eat an edible. THC travels to your stomach and intestines. Due to its lipophilicity, oral bioavailability is only <strong>6–10%</strong> and is highly variable based on food intake, body weight, and metabolism.</div>
+      </div>
+      <div class="fp-step">
+        <div class="fp-num">2</div>
+        <div>Before reaching your bloodstream, THC passes through your <strong>liver first</strong> (first-pass hepatic metabolism). The liver converts Δ9-THC into <strong>11-hydroxy-THC (11-OH-THC)</strong> — an active metabolite.</div>
+      </div>
+      <div class="fp-step">
+        <div class="fp-num">3</div>
+        <div>11-OH-THC crosses the blood-brain barrier <strong>more readily</strong> than Δ9-THC and is thought to produce more potent psychoactive effects. When you eat cannabis vs. inhale it, your body produces higher ratios of 11-OH-THC to Δ9-THC.</div>
+      </div>
+      <div class="fp-step">
+        <div class="fp-num">4</div>
+        <div>This process takes <strong>30 minutes to 2+ hours</strong>. People re-dose thinking "it's not working" — then both doses hit simultaneously. This is the chemistry behind edible overconsumption.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+
+<!-- ════ PRODUCTS ════ -->
+<div style="background:var(--cream)">
+<div class="page">
+<section class="products-section">
+  <div class="s-tag">Product comparison</div>
+  <h2>Not All Cannabis<br>Is the Same</h2>
+  <p>Potency, onset time, and risk profile vary dramatically by product type. Many people — especially first-time or occasional users — underestimate how differently these products behave.</p>
+
+  <div class="product-grid">
+    <div class="product-card">
+      <span class="product-emoji">🌿</span>
+      <h3>Flower (Smoked)</h3>
+      <div class="p-row"><span class="lbl">Onset</span><span class="p-val green">2–10 min</span></div>
+      <div class="p-row"><span class="lbl">Peak</span><span class="p-val">20–40 min</span></div>
+      <div class="p-row"><span class="lbl">Duration</span><span class="p-val">1–3 hrs</span></div>
+      <div class="p-row"><span class="lbl">THC %</span><span class="p-val amber">15–25%</span></div>
+      <div class="p-row"><span class="lbl">THC form</span><span class="p-val">Δ9-THC</span></div>
+      <div class="p-row"><span class="lbl">Overdose risk</span><span class="p-val green">Lower</span></div>
+    </div>
+
+    <div class="product-card">
+      <span class="product-emoji">💨</span>
+      <h3>Vape / Cartridge</h3>
+      <div class="p-row"><span class="lbl">Onset</span><span class="p-val amber">1–5 min</span></div>
+      <div class="p-row"><span class="lbl">Peak</span><span class="p-val">15–30 min</span></div>
+      <div class="p-row"><span class="lbl">Duration</span><span class="p-val">1–2 hrs</span></div>
+      <div class="p-row"><span class="lbl">THC %</span><span class="p-val red">60–90%</span></div>
+      <div class="p-row"><span class="lbl">Extra risks</span><span class="p-val red">Heavy metals, carbonyls</span></div>
+      <div class="p-row"><span class="lbl">Overdose risk</span><span class="p-val amber">Medium–High</span></div>
+    </div>
+
+    <div class="product-card highest-risk">
+      <div class="risk-flag">⚠ Highest overdose risk</div>
+      <span class="product-emoji">🍫</span>
+      <h3>Edibles</h3>
+      <div class="p-row"><span class="lbl">Onset</span><span class="p-val red">30 min – 2 hrs</span></div>
+      <div class="p-row"><span class="lbl">Peak</span><span class="p-val red">2–4 hrs</span></div>
+      <div class="p-row"><span class="lbl">Duration</span><span class="p-val red">4–8 hrs</span></div>
+      <div class="p-row"><span class="lbl">Bioavailability</span><span class="p-val red">6–10% (variable)</span></div>
+      <div class="p-row"><span class="lbl">THC form</span><span class="p-val red">11-OH-THC (stronger)</span></div>
+      <div class="p-row"><span class="lbl">Overdose risk</span><span class="p-val red">Highest</span></div>
+    </div>
+
+    <div class="product-card">
+      <span class="product-emoji">🧪</span>
+      <h3>Concentrates (Wax/Dabs)</h3>
+      <div class="p-row"><span class="lbl">Onset</span><span class="p-val red">Immediate</span></div>
+      <div class="p-row"><span class="lbl">Duration</span><span class="p-val">2–4 hrs</span></div>
+      <div class="p-row"><span class="lbl">THC %</span><span class="p-val red">70–95%</span></div>
+      <div class="p-row"><span class="lbl">Tolerance buildup</span><span class="p-val red">Very rapid</span></div>
+      <div class="p-row"><span class="lbl">Residual solvents</span><span class="p-val red">Possible</span></div>
+      <div class="p-row"><span class="lbl">Overdose risk</span><span class="p-val red">Very High</span></div>
+    </div>
+  </div>
+
+  <div class="alert red" style="margin-top:20px">
+    <div class="alert-icon">⚠️</div>
+    <div class="alert-body">
+      <strong>Vape cartridge warning: what "no combustion" doesn't mean</strong>
+      Unregulated vape carts have been found to contain residual solvents from extraction, heavy metals leaching from heating coils (nickel, chromium, lead), and cutting agents. At high temperatures, thermal degradation of propylene glycol and vegetable glycerin can produce carbonyl compounds including formaldehyde and acetaldehyde. "No smoke" is not the same as "no risk."
+    </div>
+  </div>
+</section>
+</div>
+</div>
+
+<hr class="divider">
+
+<!-- ════ MYTHS ════ -->
+<div class="myths-section">
+<div class="page">
+<section style="padding:64px 0">
+  <div class="s-tag">Myth vs. fact</div>
+  <h2>Things People<br>Get Wrong</h2>
+  <p>Most of what people "know" about cannabis comes from peers and social media — not from chemistry or public health research. Here are the most common misconceptions.</p>
+
+  <div class="myth-list">
+    <div class="myth-item">
+      <div class="myth-q">
+        <span class="myth-q-label">Myth</span>
+        <p>"I didn't feel anything after 30 min so I ate another edible"</p>
+      </div>
+      <div class="myth-a"><strong>Fact:</strong> Oral THC bioavailability is only 6–10% and is highly variable. First-pass liver metabolism to 11-OH-THC takes 30 minutes to 2+ hours depending on your metabolism, what you've eaten, and your body composition. Re-dosing early is the most common cause of edible overconsumption. Wait at least 2 hours.</div>
+    </div>
+    <div class="myth-item">
+      <div class="myth-q">
+        <span class="myth-q-label">Myth</span>
+        <p>"It's natural so it can't really hurt you"</p>
+      </div>
+      <div class="myth-a"><strong>Fact:</strong> Arsenic is natural. Today's concentrates are the result of industrial extraction processes producing products with 70–95% THC — nothing about that is "natural" in any meaningful sense. The plant material available decades ago averaged 4% THC; modern products are chemically engineered for maximum potency.</div>
+    </div>
+    <div class="myth-item">
+      <div class="myth-q">
+        <span class="myth-q-label">Myth</span>
+        <p>"Driving high is fine — it just makes me more focused and calm"</p>
+      </div>
+      <div class="myth-a"><strong>Fact:</strong> THC impairs reaction time, divided attention, spatial processing, and coordination — all critical for driving — even when users feel subjectively calm or in control. The CDC states clearly that if you plan to drive, the safest option is not using cannabis. Cannabis-impaired driving is a leading contributor to traffic fatalities among young adults.</div>
+    </div>
+    <div class="myth-item">
+      <div class="myth-q">
+        <span class="myth-q-label">Myth</span>
+        <p>"Weed isn't addictive"</p>
+      </div>
+      <div class="myth-a"><strong>Fact:</strong> Cannabis use disorder is a recognized clinical condition. About 9% of all cannabis users develop it. For people who start in adolescence — ages 16–18 — that number rises to approximately <strong>17%</strong>. Signs include using more than intended, unsuccessful attempts to cut back, cravings, and continued use despite negative consequences.</div>
+    </div>
+    <div class="myth-item">
+      <div class="myth-q">
+        <span class="myth-q-label">Myth</span>
+        <p>"Vapes are cleaner and safer than smoking"</p>
+      </div>
+      <div class="myth-a"><strong>Fact:</strong> Vaping eliminates combustion byproducts but introduces its own risks — particularly from unregulated cartridges. Studies have found heavy metals leaching from metal coils, residual extraction solvents, and carbonyl compounds produced by thermal degradation at high temperatures. And with THC concentrations of 60–90%, the neurological risk per use is dramatically higher than flower.</div>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+
+<!-- ════ HARM REDUCTION ════ -->
+<div style="background:var(--white)">
+<div class="page">
+<section class="hr-section">
+  <div class="s-tag">Harm reduction</div>
+  <h2>If You Choose to Use:<br>Here's What Science Says</h2>
+  <p>Harm reduction is not about telling you what to do. It's about giving you accurate, chemistry-backed information so that if you do use cannabis, you make choices that actually reduce risk — not choices based on myths.</p>
+
+  <div class="hr-grid">
+    <div class="alert green">
+      <div class="alert-icon">✓</div>
+      <div class="alert-body">
+        <strong>Start extremely low and wait (especially for edibles)</strong>
+        Start with 2.5–5mg THC for edibles. Wait a minimum of 2 hours before considering more. The chemistry of first-pass metabolism means the delay is real — not a sign it isn't working.
+      </div>
+    </div>
+    <div class="alert green">
+      <div class="alert-icon">✓</div>
+      <div class="alert-body">
+        <strong>Lower temperature = fewer byproducts when vaping</strong>
+        If vaping, lower temperature settings produce fewer carbonyl compounds from thermal degradation of carrier agents. High-temp vaping produces more of the same breakdown products you're trying to avoid by not smoking.
+      </div>
+    </div>
+    <div class="alert green">
+      <div class="alert-icon">✓</div>
+      <div class="alert-body">
+        <strong>Do not drive — even hours later</strong>
+        THC can impair driving for 3–4+ hours after inhalation. With edibles, impairment from 11-OH-THC can persist even longer. Arrange transportation before you use — not after.
+      </div>
+    </div>
+    <div class="alert green">
+      <div class="alert-icon">✓</div>
+      <div class="alert-body">
+        <strong>Know what you're buying</strong>
+        Legal dispensary products list THC percentage and mg per serving. Unregulated products have no quality control, no consistent potency, and no oversight for contaminants. The difference matters chemically.
+      </div>
+    </div>
+    <div class="alert amber">
+      <div class="alert-icon">⚠️</div>
+      <div class="alert-body">
+        <strong>Frequency matters more than you think during ages 16–25</strong>
+        The CB1 receptor system that THC targets is actively involved in brain development during this window. Research links frequent use — not just heavy use — to structural and functional brain changes in adolescents and young adults. Occasional use carries less documented risk than daily or near-daily use.
+      </div>
+    </div>
+    <div class="alert amber">
+      <div class="alert-icon">⚠️</div>
+      <div class="alert-body">
+        <strong>Don't combine with alcohol</strong>
+        Alcohol accelerates THC absorption and significantly amplifies impairment. Combined use produces stronger and less predictable effects than either substance alone.
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+
+<!-- ════ WARNING SIGNS ════ -->
+<div class="warning-section">
+<div class="page">
+<section style="padding:64px 0">
+  <div class="s-tag">Warning signs</div>
+  <h2>Signs It's Become<br>a Problem</h2>
+  <p>Cannabis use disorder is real and underdiagnosed — particularly in young adults who normalize daily use because it's common in their social environment. These are evidence-based warning signs.</p>
+
+  <div class="warning-grid">
+    <div class="warning-card">
+      <h4>Using more than you intended</h4>
+      <p>You planned to use a small amount and consistently end up using significantly more. <strong>This is a clinical sign of loss of control.</strong></p>
+    </div>
+    <div class="warning-card">
+      <h4>Can't cut back despite trying</h4>
+      <p>You've tried to reduce or stop use and found it harder than expected. <strong>This is a recognized symptom of cannabis use disorder.</strong></p>
+    </div>
+    <div class="warning-card">
+      <h4>Using to manage anxiety or sleep</h4>
+      <p>Using cannabis to cope with anxiety can worsen anxiety over time as tolerance builds and the underlying issue goes unaddressed. <strong>Dependence often starts here.</strong></p>
+    </div>
+    <div class="warning-card">
+      <h4>Continued use despite negative consequences</h4>
+      <p>Using despite noticing effects on memory, motivation, relationships, or academic performance. <strong>This is one of the defining criteria for a substance use disorder.</strong></p>
+    </div>
+  </div>
+
+  <div class="alert" style="background:rgba(0,0,0,0.3);border-left:3px solid #fca5a5;margin-top:20px">
+    <div class="alert-icon">📞</div>
+    <div class="alert-body" style="color:#fecaca">
+      <strong style="color:white">If you or someone you know needs support:</strong>
+      SAMHSA National Helpline: 1-800-662-4357 (free, confidential, 24/7). BC Health Services also offers confidential counseling — no judgment, no record.
+    </div>
+  </div>
+</section>
+</div>
+</div>
+
+<!-- ════ RESOURCES ════ -->
+<div style="background:var(--cream)">
+<div class="page">
+<section class="resources-section">
+  <div class="s-tag">Resources</div>
+  <h2>Get More Information<br>or Support</h2>
+  <p>These are free, evidence-based resources — from the researchers and public health agencies whose work this guide is built on.</p>
+
+  <div class="resource-grid">
+    <a class="resource-card" href="https://www.bc.edu/content/bc-web/offices/student-affairs/sites/health-services.html" target="_blank">
+      <div class="r-type">On campus · Boston College</div>
+      <h4>BC Health Services</h4>
+      <p>Confidential counseling and health support for BC students. No record, no judgment.</p>
+    </a>
+    <a class="resource-card" href="https://www.samhsa.gov/find-help/national-helpline" target="_blank">
+      <div class="r-type">National Helpline</div>
+      <h4>SAMHSA Helpline</h4>
+      <p>Free, confidential treatment referrals, 24/7. Call 1-800-662-4357.</p>
+    </a>
+    <a class="resource-card" href="https://nida.nih.gov/research-topics/cannabis-marijuana" target="_blank">
+      <div class="r-type">Research · NIH / NIDA</div>
+      <h4>NIDA Cannabis Research</h4>
+      <p>The National Institute on Drug Abuse — peer-reviewed science on cannabis and health.</p>
+    </a>
+    <a class="resource-card" href="https://www.cdc.gov/cannabis/index.html" target="_blank">
+      <div class="r-type">Public Health · CDC</div>
+      <h4>CDC Cannabis & Health</h4>
+      <p>CDC guidance on health effects, impaired driving, and youth risk.</p>
+    </a>
+  </div>
+</section>
+</div>
+</div>
+
+<!-- ════ AFTER SURVEY CTA ════ -->
+<div class="survey-section" id="survey">
+  <p style="font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#6b7280;margin-bottom:12px">⬆ Step 2 — Now that you've read the guide</p>
+  <h2>Take the Post-Survey</h2>
+  <p>You read the guide — now take the 2-minute follow-up survey. Anonymous. Your responses help measure whether this chemistry education actually changes how students think about cannabis.</p>
+  <a href="https://forms.gle/GU6dkzWJQinrS1v86" class="survey-btn" target="_blank">Take the POST-Survey →</a>
+</div>
+
+<footer>
+  <strong style="color:#d1d5db">BC Cannabis Harm Reduction Project</strong> · Chemistry and Society II, Boston College · Spring 2026<br>
+  Sources: CDC (2024) · NIDA/NIH (2024) · Wang et al. (2016) <em>Cannabis and Cannabinoid Research</em> · Petrilli et al. (2022) <em>The Lancet Psychiatry</em> · Monte et al. (2019) <em>Annals of Internal Medicine</em> · Schwilke et al. (2009) <em>Clinical Chemistry</em> · Paronis et al. (2012) <em>Behavioural Pharmacology</em> · ElSohly et al. (2024) <em>Frontiers in Public Health</em>
+</footer>
+
+</body>
+</html>
